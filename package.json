@@ -78,7 +78,7 @@
     "@rollup/plugin-typescript": "12.3.1",
     "@types/node": "22.20.7",
     "@typescript/native": "npm:typescript@7.0.2",
-    "cypress": "16.4.0",
+    "cypress": "16.5.0",
     "npm-pkg-lint": "5.5.1",
     "rollup": "4.68.9",
     "rollup-plugin-dts": "6.5.1",
