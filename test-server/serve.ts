@@ -68,7 +68,7 @@ export function start(): Promise<number> {
 
             const { port } = address;
 
-            process.env.FK_AXE_SERVER_PORT = port.toString();
+            process.env.FK_AXE_SERVER_PORT = String(port);
             console.log(`Started http://localhost:${port}`);
 
             resolve(port);
