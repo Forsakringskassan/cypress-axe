@@ -1,20 +1,22 @@
 import { defaultConfig } from "./config";
 
+const ESC = "\u{1B}";
+
 const Attribute = {
     ColorCodes: {
-        red: "\u{1B}[31m",
-        grey: "\u{1B}[37m",
-        white: "\u{1B}[37;1m",
-        normalColor: "\u{1B}[39m",
+        red: `${ESC}[31m`,
+        grey: `${ESC}[37m`,
+        white: `${ESC}[37;1m`,
+        normalColor: `${ESC}[39m`,
         indent: "",
-        green: "\u{1B}[32m",
-        yellow: "\u{1B}[33m",
-        magenta: "\u{1B}[35m",
-        cyan: "\u{1B}[36m",
-        resetColor: "\u{1B}[0m",
-        bold: "\u{1B}[1m",
-        underline: "\u{1B}[4m",
-        reversed: "\u{1B}[7m",
+        green: `${ESC}[32m`,
+        yellow: `${ESC}[33m`,
+        magenta: `${ESC}[35m`,
+        cyan: `${ESC}[36m`,
+        resetColor: `${ESC}[0m`,
+        bold: `${ESC}[1m`,
+        underline: `${ESC}[4m`,
+        reversed: `${ESC}[7m`,
     },
 
     red(message) {
@@ -85,11 +87,8 @@ function validateConfig(config) {
     }
 
     // Report invalid values for displayWhen
-    if (
-        config.displayWhen !== "immediate" &&
-        config.displayWhen !== "end" &&
-        config.displayWhen !== "both"
-    ) {
+    const validDisplayWhen = ["immediate", "end", "both"];
+    if (!validDisplayWhen.includes(config.displayWhen)) {
         errors.push(
             `- "displayWhen" can only be set to "immediate", "end", or "both" (was: ${config.displayWhen}).`,
         );
